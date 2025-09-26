@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <audio id="bg-music" loop>
+        <source src="onelesslonelygirl.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    <div class="container">
+        <div class="tulip">
+            <div class="stem">
+            <div class="tulipHead">
+                <div class="tulipHair lightTulip lightTulip-1"></div>
+                <div class="tulipHair darkTulip darkTulip-1"></div>
+                <div class="tulipHair lightTulip lightTulip-2"></div>
+                <div class="tulipHair darkTulip darkTulip-2"></div>
+                <div class="tulipHair lightTulip lightTulip-3"></div>
+                <div class="tulipFace">
+                <div class="leftEye tulipEyes"></div>
+                <div class="rightEye tulipEyes"></div>
+                <div class="tulipSmile"></div>
+                <div class="leftBlush tulipBlush"></div>
+                <div class="rightBlush tulipBlush"></div>
+                </div>
+            </div>
+            <div class="rightTulipLeaf tulipLeaf leaf"></div>
+            <div class="leftTulipLeaf tulipLeaf leaf"></div>
+            <div class="rightStemLeaf stemLeaf leaf"></div>
+            <div class="leftStemLeaf stemLeaf leaf"></div>
+            </div>
+        </div>
+        <div class="leftBabyTulip tulip">
+            <div class="stem">
+            <div class="tulipHead">
+                <div class="tulipHair lightTulip lightTulip-1"></div>
+                <div class="tulipHair darkTulip darkTulip-1"></div>
+                <div class="tulipHair lightTulip lightTulip-2"></div>
+                <div class="tulipHair darkTulip darkTulip-2"></div>
+                <div class="tulipHair lightTulip lightTulip-3"></div>
+                <div class="tulipFace">
+                <div class="leftEye tulipEyes"></div>
+                <div class="rightEye tulipEyes"></div>
+                <div class="tulipSmile"></div>
+                <div class="leftBlush tulipBlush"></div>
+                <div class="rightBlush tulipBlush"></div>
+                </div>
+            </div>
+            <div class="rightTulipLeaf tulipLeaf leaf"></div>
+            <div class="leftTulipLeaf tulipLeaf leaf"></div>
+            <div class="rightStemLeaf stemLeaf leaf"></div>
+            <div class="leftStemLeaf stemLeaf leaf"></div>
+            </div>
+        </div>
+            <div class="rightBabyTulip tulip">
+            <div class="stem">
+            <div class="tulipHead">
+                <div class="tulipHair lightTulip lightTulip-1"></div>
+                <div class="tulipHair darkTulip darkTulip-1"></div>
+                <div class="tulipHair lightTulip lightTulip-2"></div>
+                <div class="tulipHair darkTulip darkTulip-2"></div>
+                <div class="tulipHair lightTulip lightTulip-3"></div>
+                <div class="tulipFace">
+                <div class="leftEye tulipEyes"></div>
+                <div class="rightEye tulipEyes"></div>
+                <div class="tulipSmile"></div>
+                <div class="leftBlush tulipBlush"></div>
+                <div class="rightBlush tulipBlush"></div>
+                </div>
+            </div>
+            <div class="rightTulipLeaf tulipLeaf leaf"></div>
+            <div class="leftTulipLeaf tulipLeaf leaf"></div>
+            <div class="rightStemLeaf stemLeaf leaf"></div>
+            <div class="leftStemLeaf stemLeaf leaf"></div>
+            </div>
+        </div>
+    </div>
+
+<template id="tulip-template">
+  <div class="tulip small">
+    <div class="stem">
+      <div class="tulipHead">
+        <div class="tulipHair lightTulip lightTulip-1"></div>
+        <div class="tulipHair darkTulip darkTulip-1"></div>
+        <div class="tulipHair lightTulip lightTulip-2"></div>
+        <div class="tulipHair darkTulip darkTulip-2"></div>
+        <div class="tulipHair lightTulip lightTulip-3"></div>
+        <div class="tulipFace">
+          <div class="leftEye tulipEyes"></div>
+          <div class="rightEye tulipEyes"></div>
+          <div class="tulipSmile"></div>
+          <div class="leftBlush tulipBlush"></div>
+          <div class="rightBlush tulipBlush"></div>
+        </div>
+      </div>
+      <div class="rightTulipLeaf tulipLeaf leaf"></div>
+      <div class="leftTulipLeaf tulipLeaf leaf"></div>
+      <div class="rightStemLeaf stemLeaf leaf"></div>
+      <div class="leftStemLeaf stemLeaf leaf"></div>
+    </div>
+  </div>
+</template>
+
+<!-- new bouquet container -->
+<div class="bouquet" id="extra-bouquet"></div>
+
+<script>
+  (function(){
+    const bouquet = document.getElementById('extra-bouquet');
+    const tpl = document.getElementById('tulip-template');
+    const count = 1;
+    for (let i = 0; i < count; i++) {
+      const clone = tpl.content.cloneNode(true);
+      const tulip = clone.querySelector('.tulip');
+      tulip.classList.add(i % 2 ? 'small' : 'medium');
+      const rot = (Math.random() * 0 - 20).toFixed(2);
+      tulip.style.transform = `rotate(${rot}deg) scale(${tulip.classList.contains('small') ? 0.78 : 0.9})`;
+      tulip.style.marginTop = (Math.random() * 12 - 6) + 'px';
+      bouquet.appendChild(clone);
+    }
+  })();
+  (function(){
+    const bouquet = document.getElementById('extra-bouquet');
+    const tpl = document.getElementById('tulip-template');
+    const count = 1;
+    for (let i = 0; i < count; i++) {
+      const clone = tpl.content.cloneNode(true);
+      const tulip = clone.querySelector('.tulip');
+      tulip.classList.add(i % 2 ? 'small' : 'medium');
+      const rot = (Math.random() * 70 - 20).toFixed(2);
+      tulip.style.transform = `rotate(${rot}deg) scale(${tulip.classList.contains('small') ? 0.78 : 0.9})`;
+      tulip.style.marginTop = (Math.random() * 12 - 6) + 'px';
+      bouquet.appendChild(clone);
+    }
+  })();
+</script>
+
+<script>
+  document.addEventListener("click", () => {
+    const music = document.getElementById("bg-music");
+    music.play();
+  }, { once: true });
+</script>
+
+
+    <div class="letter">
+        <p>
+            Hi Florence, I know I can be kinda annoying sometimes and a bit weird (okay, maybe most of the time 😂), 
+            but I really mean it when I say I’d love to take you out on a date when you feel ready. I enjoy 
+            talking to you a lot, even if it’s just about random stuff, because you honestly make even the smallest 
+            conversations fun. I hope it’s okay if I ask this, since we just recently met. No pressure, I just wanted 
+            to let you know how much I appreciate our conversations and how nice it feels to get to know you little by little.<br><br>
+
+            For now, I’d be really happy if we could just hang out as friends and spend some time together, nothing else. 
+            I just want to know you more and enjoy your company without rushing into anything. Even simple moments like 
+            talking, laughing, or just hanging out would already mean a lot to me. I’m really glad we crossed paths, and I hope this is the start of something good between us.
+        </p>
+    </div>
+
+</body>
+</html>
